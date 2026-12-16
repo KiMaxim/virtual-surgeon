@@ -1,0 +1,86 @@
+[project]
+name = "virtual-surgeon"
+version = "0.2.0"
+description = "Local post-op forearm rehab assistant: elbow tracking, camera observer and consultant chat"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.13",
+    "fastapi>=0.110",
+    "litert-lm>=0.20",
+    "mediapipe>=1.4",
+    "numpy",
+    "opencv-contrib-python>=4.9",
+    "pyobjc-framework-Vision>=12; sys_platform == 'darwin'",  # text in photos of documents
+    "pydantic>=2.6",
+    "sqlalchemy>=2.0",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["httpx", "import-linter", "pyright", "pytest", "ruff", "websockets"]
+# The eval harness is a sibling project, installed with `make eval-install` (pip install -e ../agent-eval-observability).
+eval = ["agent-eval-observability"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["virtual_surgeon*"]
+
+[tool.setuptools.package-data]
+"virtual_surgeon.interfaces.web" = ["static/*"]
+"virtual_surgeon.infrastructure.persistence" = ["migrations/*", "migrations/versions/*"]
+"virtual_surgeon" = ["knowledge/*.md", "knowledge/conditions/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:The default datetime adapter is deprecated:DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # long strings (prompts, user-facing copy) read better unbroken
+
+[tool.pyright]
+include = ["virtual_surgeon", "evals"]
+extraPaths = ["../agent-eval-observability"]  # editable install of the eval harness (make eval-install)
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+# Dependency rule: domain <- application <- infrastructure / interfaces. Only bootstrap wires them.
+[tool.importlinter]
+root_package = "virtual_surgeon"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers"
+type = "layers"
+layers = [
+    "virtual_surgeon.interfaces",
+    "virtual_surgeon.infrastructure",
+    "virtual_surgeon.application",
+    "virtual_surgeon.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain and application stay free of frameworks and I/O libraries"
+type = "forbidden"
+source_modules = ["virtual_surgeon.domain", "virtual_surgeon.application"]
+forbidden_modules = ["sqlalchemy", "alembic", "litert_lm", "cv2", "mediapipe", "fastapi", "starlette", "uvicorn", "Vision", "Foundation", "objc"]
+
+[[tool.importlinter.contracts]]
+name = "Only bootstrap and the CLI know the composition"
+type = "forbidden"
+source_modules = [
+    "virtual_surgeon.domain",
+    "virtual_surgeon.application",
+    "virtual_surgeon.infrastructure",
+    "virtual_surgeon.interfaces.web",
+]
+forbidden_modules = ["virtual_surgeon.bootstrap", "virtual_surgeon.config"]

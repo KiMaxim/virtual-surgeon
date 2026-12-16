@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <!-- virtual-surgeon: the silver heart the Dither Veil reveals. Original artwork for this app. -->
+  <defs>
+    <radialGradient id="body" cx="40%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".32" stop-color="#e4e8ed"/>
+      <stop offset=".68" stop-color="#a7b0bb"/>
+      <stop offset="1" stop-color="#5d6773"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".8"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="shape">
+      <path d="M500 880 C 230 700 92 540 118 340 C 142 160 352 104 500 268 C 648 104 858 160 882 340 C 908 540 770 700 500 880 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M500 880 C 230 700 92 540 118 340 C 142 160 352 104 500 268 C 648 104 858 160 882 340 C 908 540 770 700 500 880 Z" fill="url(#body)"/>
+  <!-- vessels, drawn as soft raised lines like a porcelain model -->
+  <g clip-path="url(#shape)" fill="none" stroke-linecap="round">
+    <g stroke="#6f7984" stroke-opacity=".55" stroke-width="7">
+      <path d="M520 290 C 540 380 500 460 530 560 C 550 630 520 700 505 790"/>
+      <path d="M530 560 C 600 590 660 640 700 700"/>
+      <path d="M512 440 C 440 470 380 520 330 600"/>
+      <path d="M498 640 C 430 650 370 690 330 730"/>
+      <path d="M640 300 C 680 380 720 430 790 470"/>
+    </g>
+    <g stroke="#ffffff" stroke-opacity=".55" stroke-width="3">
+      <path d="M516 288 C 536 378 496 458 526 558 C 546 628 516 698 501 788"/>
+      <path d="M526 558 C 596 588 656 638 696 698"/>
+      <path d="M508 438 C 436 468 376 518 326 598"/>
+    </g>
+  </g>
+  <path d="M500 880 C 230 700 92 540 118 340 C 142 160 352 104 500 268 C 648 104 858 160 882 340 C 908 540 770 700 500 880 Z" fill="none" stroke="url(#rim)" stroke-width="10"/>
+  <ellipse cx="320" cy="300" rx="130" ry="76" transform="rotate(-32 320 300)" fill="url(#shine)"/>
+  <circle cx="665" cy="262" r="30" fill="#ffffff" opacity=".55"/>
+</svg>

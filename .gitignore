@@ -1,0 +1,50 @@
+# --- secrets ---
+.env
+.env.*
+!.env.example
+
+# --- health data: the database, photos, uploads, logs, voice cache (never commit) ---
+data/
+
+# --- models: downloaded by `make models` (MediaPipe) and the litert-lm CLI (MedGemma) ---
+models/*.task
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.pyright/
+
+# --- landing site sources: dependencies only (the built site in virtual_surgeon/interfaces/web/site/ is committed,
+#     so the app runs without Node) ---
+frontend/node_modules/
+frontend/.vite/
+
+# --- design tool working files ---
+.impeccable/
+frontend/.impeccable/
+
+# --- working notes kept on this Mac only (AI working log, plans, specs, decisions, design notes) ---
+CLAUDE.md
+decisions.md
+PRODUCT.md
+DESIGN.md
+virtual_rehab_surgeon_architecture_en.md
+docs/plans/
+docs/prompts/
+docs/RESULTS.md
+
+# --- local working files ---
+Claude outputs/
+*.part
+
+# --- editors and macOS ---
+.idea/
+.vscode/
+.DS_Store

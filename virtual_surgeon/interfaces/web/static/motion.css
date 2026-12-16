@@ -1,0 +1,42 @@
+/* Motion system: one set of durations, easings and patterns, used everywhere.
+   Only transform and opacity animate (the GPU is shared with MedGemma and MediaPipe).
+   Safety text never animates: .urgent and .msg.safety are excluded on purpose. */
+:root {
+  --dur-press: 90ms;
+  --dur-micro: 160ms;
+  --dur-enter: 280ms;
+  --dur-page: 420ms;
+  --dur-breathe: 4.2s;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-inout: cubic-bezier(.45, 0, .25, 1);
+  --stagger: 45ms;
+}
+
+/* enter: fade with a small rise; staggered lists set --i on each child */
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.enter { animation: enter var(--dur-enter) var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+
+/* press: every big target gives under the finger */
+.pressable { transition: transform var(--dur-micro) var(--ease-out); }
+.pressable:active { transform: scale(.98); transition-duration: var(--dur-press); }
+
+/* page change (View Transitions API; app.js falls back to no transition) */
+::view-transition-old(root) { animation: vt-out calc(var(--dur-page) * .6) var(--ease-in) both; }
+::view-transition-new(root) { animation: vt-in var(--dur-page) var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* the orb: idle breathing, thinking orbit, listening/speaking driven by --amp (0..1) from JS */
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes caption-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* a hidden tab stops every animation (set by journey.js) */
+body.motion-paused *, body.motion-paused *::before, body.motion-paused *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: caption-in 120ms linear both; animation-delay: 0ms; }
+  .pressable, .pressable:active { transition: none; transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
