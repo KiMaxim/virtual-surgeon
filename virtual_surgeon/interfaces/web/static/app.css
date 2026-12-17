@@ -310,13 +310,17 @@ dialog.call .call-mic[aria-pressed="true"] { background: var(--alert); border-co
 dialog.call .composer { padding: 12px 0 0; }
 
 /* ---- measuring side ---- */
-.measure { display: flex; flex-direction: column; min-height: 0; }
+.measure { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }  /* a short window scrolls the page, like the other pages */
 .measure-grid { flex: 1 1 auto; min-height: 0; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(260px, 1fr) auto; }
 @media (min-width: 1180px) {
-  .measure-grid { grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); grid-template-rows: minmax(0, 1fr); }
+  /* the row is never shorter than the reading card's content (a short window scrolls instead of the buttons
+     spilling out of the card) */
+  .measure-grid { grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); grid-template-rows: minmax(min-content, 1fr); min-height: auto; }
   .measure-grid .reading { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; }
   .measure-grid .dial { width: 100%; max-width: 300px; height: auto; }
-  .measure-grid .actions { flex-direction: row; flex-wrap: wrap; }
+}
+@media (min-width: 1180px) and (max-height: 900px) {
+  .measure-grid .dial { max-width: 200px; }  /* a laptop-height window: a smaller dial keeps every button in view */
 }
 .side-picker { display: flex; align-items: center; gap: 8px; }
 .side-picker > span { color: var(--muted); }
@@ -438,6 +442,14 @@ body.offline .dial, body.offline .numbers { opacity: 0.35; }
 .status { color: var(--muted); margin: 10px 0 0; min-height: 1.5em; }
 
 .actions { display: flex; flex-direction: column; gap: 8px; }
+/* the measuring buttons: one grid, every button the same height and width, the key letter at the right edge;
+   one column in the narrow reading card and on a phone, more when the card is wide */
+.reading .actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; width: 100%; align-items: stretch; }
+.reading .actions .btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; min-height: 44px; padding: 8px 14px; }
+.reading .actions .btn.primary { outline-offset: 2px; }  /* the stamp's second ring sits in the gap and moves nothing */
+.reading .actions .btn.quiet { align-self: stretch; font-size: inherit; color: var(--ink-soft); }
+.reading .actions .action-note { grid-column: 1 / -1; order: 1; margin: 0; max-width: none; }
+.reading .actions .action-note:empty { display: none; }
 /* a ruled box you press; the primary action is the violet stamp, ringed twice like a real one */
 .btn {
   border: var(--rule) solid var(--ink-soft);
